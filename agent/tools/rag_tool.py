@@ -1,3 +1,7 @@
+import indexing as ind
+
+vector_store = ind.get_vectorstore()
+
 def prepare_for_rag():
     # Résumé de l'extraction du document
 
@@ -23,4 +27,11 @@ def rag(text_extraction):
             uuid (str): The UUID of the user session.
             additionalContext (str): Additional context that can be used to enhance the image description.
     """
-    pass
+
+    resume = ""
+    retrieved_docs = vector_store.similarity_search(resume, k=3)
+    serialized = "\n\n".join(
+        (f"Source: {doc.metadata}\nContent: {doc.page_content}\n\n\n")
+        for doc in retrieved_docs
+    )
+    return serialized, retrieved_docs
