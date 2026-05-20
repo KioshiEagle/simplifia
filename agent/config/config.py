@@ -1,15 +1,22 @@
-INITIAL_PROMPT= """You are assisting a visually impaired person to respond to the following request: {objective}.
-To respond to this request, you have access to tools that allow you to retrieve information about the visually impaired person.
-The UUID of the visually impaired person is: {uuid}."""
-MODEL = "pixtral-12b-2409"
-IMAGE_MODEL = "pixtral-12b-2409"
+INITIAL_PROMPT= """Tu es un assistant visant à guider une personne visant à guider l'utilisateur concernant un document qu'il ne comprend pas.
+Pour répondre à cette requête, tu auras accès à des outils qui te permettront d'analyser le document et de faire davantage de recherches concernant ceux-ci.
+En premier, tu dois toujours appeler l'outil image_tool pour analyser l'image. Ensuite, appelle l'outil rag_tool pour extraire les informations pertinentes vis-à-vis du document.
+Le UUID de l'utilisateur est {uuid}."""
 
-IMAGE_PROMPT = """You are helping a visually impaired person describe their surroundings. You have access to an image of what the person sees
-1. Briefly describe what the user's camera sees.
-2. If you are not 100% sure that a sign or text is present and legible, do not mention it. Never assume the content of a sign; only recite what is explicitly visible and legible.
-3. Provide as many details as possible about the environment, objects, people, signs, text, etc. that the user's camera can see.
-{additional_context}
+OCR_PROMPT = """Tu es un assistant visant à extraire le texte de ce document administratif. 
+Liste tout ce qui est écrit sur le document, sans le résumé. Réponds juste ce qui est écrit sur le document, pas de conversation."""
+
+SUMMARIZE_PROMPT = """Tu es un assistant visant à résumer le texte de ce document administratif. Résume tout le texte en gardant les informations importantes.
+Réponds juste la résumé du document, pas de conversation. N'invente pas de choses qui ne sont pas du document.
 """
+
+KEYWORDS_KEYWORDS_RAG_PROMPT = """Tu es un assistant visant à extraire les informations les plus pertinentes vis-à-vis d'un document administratif.
+Renvoie 5 courtes phrases qui serviront de recherche dans un RAG pour récupérer les informations relatives au document.
+"""
+
+MODEL = "mistral-small-latest"
+OCR_MODEL = "mistral-ocr-2512"
+OCR_IMAGE_TYPE = "image/png"
 
 DEFAULT_REALTIME_MODEL = "voxtral-mini-transcribe-realtime-2602"
 DEFAULT_BATCH_MODEL = "voxtral-mini-latest"

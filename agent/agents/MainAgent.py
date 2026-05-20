@@ -2,16 +2,16 @@ import os
 import logging
 from typing import Literal
 
-from langchain_core.messages import SystemMessage, ToolMessage
+from langchain_core.messages import SystemMessage, ToolMessage, HumanMessage
 from langchain_mistralai import ChatMistralAI
 from langgraph.constants import END, START
 from langgraph.graph import StateGraph
-from mistralai import Mistral
 from dotenv import load_dotenv
+from mistralai.client import Mistral
 
-from ..config.config import MODEL, INITIAL_PROMPT
-from ..network.sessions import ConversationState
-from ..tools.tools import tools, tools_by_name
+from back.src.config.config import MODEL, INITIAL_PROMPT
+from back.src.network.sessions import ConversationState
+from back.src.tools.tools import tools, tools_by_name
 
 # Configure logging
 logger = logging.getLogger(__name__)
@@ -22,6 +22,7 @@ load_dotenv()
 client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
 
 llm = ChatMistralAI(model = MODEL, temperature=0.1)
+print("The tools are: " + str(tools))
 llm_with_tools = llm.bind_tools(tools)
 
 class MainAgent:
@@ -66,23 +67,32 @@ class MainAgent:
     def llm_call(self, state: ConversationState):
         """LLM decides whether to call a tool or not"""
 
-        # Get UUID from state
         user_uuid = state.get('uuid', 'unknown')
+        if user_uuid == "unknown":
+            logger.error("User uuid is unknown")
+
+        objective = state.get('objective', "User statement unclear")
+        if objective == "User statement unclear":
+            logger.error("Objective is unclear")
 
         # Create system message with UUID
         system_message = SystemMessage(
-            content=INITIAL_PROMPT.format(objective=state.get('objective', "User statement unclear"), uuid=user_uuid)
+            content=INITIAL_PROMPT.format(uuid=user_uuid)
         )
+
+        messages = state["messages"]
+        if not messages:
+            messages = [HumanMessage(content=objective)]
+
+        result = llm_with_tools.invoke([system_message] + messages)
 
         return {
             "messages": [
-                llm_with_tools.invoke(
-                    [system_message] + state["messages"]
-                )
+                result
             ],
             "llm_calls": state.get('llm_calls', 0) + 1,
-            "uuid": state.get('uuid'),
-            "objective": state.get('objective', "User statement unclear")
+            "uuid": user_uuid,
+            "objective": objective
         }
 
     def tool_node(self, state: ConversationState):
@@ -91,7 +101,13 @@ class MainAgent:
         result = []
         for tool_call in state["messages"][-1].tool_calls:
             tool = tools_by_name[tool_call["name"]]
-            observation = tool.invoke(tool_call["args"])
+
+            # Auto-inject UUID for image_tool if not provided by LLM
+            tool_args = tool_call["args"].copy() if tool_call["args"] else {}
+            if tool_call["name"] == "image_tool" and "uuid" not in tool_args:
+                tool_args["uuid"] = state.get('uuid')
+
+            observation = tool.invoke(tool_args)
             result.append(ToolMessage(content=observation, tool_call_id=tool_call["id"]))
 
         return {

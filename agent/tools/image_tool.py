@@ -1,85 +1,69 @@
-import base64
 import os
 from dotenv import load_dotenv
 
 from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_core.tools import tool
 from langchain_mistralai import ChatMistralAI
+from mistralai.client import Mistral
 
-from ..config.config import IMAGE_MODEL, IMAGE_PROMPT
+from back.src.network import sessions as sessionFile
+from back.src.network.sessions import ConversationState
+
+from back.src.config.config import OCR_MODEL, OCR_PROMPT, OCR_IMAGE_TYPE, MODEL
 
 load_dotenv()
 
-dirname = os.path.dirname(__file__)
-# Ensure MISTRAL_API_KEY is set in environment
 mistral_api_key = os.getenv("MISTRAL_API_KEY")
+
 
 if not mistral_api_key:
     raise ValueError("MISTRAL_API_KEY environment variable is not set. Please set it in your .env file or as an environment variable before running the application.")
-vlm = ChatMistralAI(model=IMAGE_MODEL, temperature=0.1)
 
-def encode_image(image_path):
-    """
-    Encode image as base64 for Mistral API.
-    Returns the base64 string without the data URL prefix for proper Mistral handling.
-    """
-    image_path = str(image_path)
-
-    with open(image_path, "rb") as f:
-        b64 = base64.b64encode(f.read()).decode("utf-8")
-
-    # Return just the base64 string - Mistral will handle it properly
-    return b64
+ocr = Mistral(api_key=mistral_api_key)
 
 @tool
-def image_tool(uuid: str, additionalContext: str) -> str:
+def image_tool(uuid: str) -> str:
     """
-    Get the description of what the user sees, the research is based on the user's UUID.
+    Analyze and extract text from a user's document image using OCR.
+
+    This tool performs Optical Character Recognition (OCR) on the document image
+    provided by the user and returns both the extracted text and a summary of the document content.
+
+    The tool automatically retrieves the image from the user's session based on the provided UUID.
+    Always use this tool first when the user provides an image or document to analyze.
 
     Args:
-        uuid (str): The UUID of the user session.
-        additionalContext (str): Additional context that can be used to enhance the image description.
-    """
-    image_dir = os.path.join(dirname, f"../temp/cache/image/{uuid}")
-    totalImages = len(os.listdir(image_dir))
+        uuid (str): The UUID of the user session containing the document image.
 
-    if totalImages == 0:
+    Returns:
+        str: A summary of the document content and extracted text.
+    """
+    # sessions stores a dict mapping uuid -> ConversationState (a dict-like object)
+    session: ConversationState = sessionFile.get_session(uuid)
+    # session["image"] is an ImageEndpointBase instance (pydantic BaseModel)
+    b64: str = session["image"].image_b64
+
+    if b64 == "" or b64 is None:
         return "No images found for this user session."
     else:
-        selectedImage = image_dir + "/" + str(totalImages - 1) + ".jpeg"
-
-        print("Found image path: ", selectedImage)
-
-        # Get file extension to determine image media type
-        ext = os.path.splitext(selectedImage)[1].lower()
-        media_type_map = {
-            ".jpg": "image/jpeg",
-            ".jpeg": "image/jpeg",
-            ".png": "image/png",
-            ".webp": "image/webp",
-            ".gif": "image/gif"
-        }
-        media_type = media_type_map.get(ext, "image/jpeg")
-
-        # Encode image as base64
-        encodedImage = encode_image(selectedImage)
-
+        """
+        OCR
+        """
         system_message = SystemMessage(
-            content=IMAGE_PROMPT.format(additional_context=additionalContext)
+            content=OCR_PROMPT
         )
 
-        # Create the message with proper image content format for Mistral
-        human_message = HumanMessage(
-            content=[
-                {
-                    "type": "image_url",
-                    "image_url": {
-                        "url": f"data:{media_type};base64,{encodedImage}"
-                    }
-                }
-            ]
+        # messages = [system_message, human_message]
+        extraction = ocr.ocr.process(
+            model=OCR_MODEL,
+            document={
+                "type": "document_url",
+                "document_url": f"data:{OCR_IMAGE_TYPE};base64,{b64}"
+            }
         )
+        # extraction = str(vlm.invoke(messages))
 
-        messages = [system_message, human_message]
-
-        return str(vlm.invoke(messages))
+        if len(extraction.pages) == 0:
+            return "No text has been retrieved from the document."
+        else:
+            return extraction.pages[0].markdown
