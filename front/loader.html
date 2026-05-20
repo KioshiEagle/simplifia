@@ -136,18 +136,19 @@
 
 <body class="bg-slate-100 dark:bg-zinc-900 text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col items-center justify-center">
     <div class="w-full max-w-[450px] min-h-screen bg-surface-container-lowest text-on-surface flex flex-col justify-between p-6 shadow-2xl border-x border-ghost-gray dark:border-outline-variant relative">
-        <!-- Top Spacer for visual balance -->
-        <div class="w-full flex-grow flex flex-col items-center justify-center py-10">
+        <header
+            class="fixed top-0 max-w-[450px] w-full left-1/2 -translate-x-1/2 z-50 bg-surface dark:bg-surface-dim border-b border-ghost-gray dark:border-outline-variant flex items-center px-margin-mobile h-16">
+            <h1 class="font-headline-sm text-headline-sm font-bold text-navy-blue dark:text-on-primary-fixed-variant truncate" data-i18n="loader.title">
+                Simplifia
+            </h1>
+        </header>
+        <div class="w-full flex-grow flex flex-col items-center justify-center pt-[88px] pb-10">
             <!-- Central Icon: Document + Shield Concept -->
             <div class="mb-stack-md flex justify-center items-center">
                 <span class="material-symbols-outlined text-navy-blue" style="font-size: 96px; line-height: 1;">
                     policy
                 </span>
             </div>
-            <!-- Title -->
-            <h1 class="font-headline-md text-headline-md text-navy-blue text-center mb-stack-lg" data-i18n="loader.title">
-                Simplifia
-            </h1>
             <p class="font-body-md text-body-md text-on-surface-variant text-center mb-stack-md" data-i18n="loader.subtitle">
                 Analyse en cours...
             </p>

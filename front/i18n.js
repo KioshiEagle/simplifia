@@ -282,15 +282,9 @@
   function buildAppUrl(path, options = {}) {
     const url = new URL(path, window.location.href);
     const language = options.language ?? currentLanguage;
-    const devMode = options.devMode ?? currentDevMode;
 
     url.searchParams.set(LANGUAGE_QUERY_PARAM, language);
-
-    if (devMode) {
-      url.searchParams.set(DEV_QUERY_PARAM, "1");
-    } else {
-      url.searchParams.delete(DEV_QUERY_PARAM);
-    }
+    url.searchParams.delete(DEV_QUERY_PARAM);
 
     return url.toString();
   }
@@ -299,12 +293,7 @@
     try {
       const url = new URL(window.location.href);
       url.searchParams.set(LANGUAGE_QUERY_PARAM, currentLanguage);
-
-      if (currentDevMode) {
-        url.searchParams.set(DEV_QUERY_PARAM, "1");
-      } else {
-        url.searchParams.delete(DEV_QUERY_PARAM);
-      }
+      url.searchParams.delete(DEV_QUERY_PARAM);
 
       if (url.toString() !== window.location.href) {
         window.history.replaceState({}, "", url);
@@ -556,14 +545,12 @@
 
       button.dataset.primaryActionBound = "true";
       button.addEventListener("click", () => {
-        if (currentDevMode) {
-          const fileInput = document.querySelector("[data-dev-file-input]");
+        const fileInput = document.querySelector("[data-image-file-input]");
 
-          if (fileInput instanceof HTMLInputElement) {
-            fileInput.value = "";
-            fileInput.click();
-            return;
-          }
+        if (fileInput instanceof HTMLInputElement) {
+          fileInput.value = "";
+          fileInput.click();
+          return;
         }
 
         navigate("loader.html");
@@ -581,7 +568,7 @@
       });
     });
 
-    document.querySelectorAll("[data-dev-file-input]").forEach((input) => {
+    document.querySelectorAll("[data-image-file-input]").forEach((input) => {
       if (input.dataset.devFileBound === "true") {
         return;
       }
@@ -598,6 +585,8 @@
   }
 
   function initialize() {
+    currentDevMode = false;
+    setStoredDevMode(false);
     syncStateInUrl();
     updateTranslatedText(currentLanguage);
     bindLanguageSelectors();

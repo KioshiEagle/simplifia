@@ -126,21 +126,13 @@
     <div class="w-full max-w-[450px] min-h-screen bg-surface text-on-surface flex flex-col shadow-2xl border-x border-ghost-gray dark:border-outline-variant relative">
     <!-- TopAppBar -->
     <header
-        class="bg-surface dark:bg-surface-dim border-b border-ghost-gray dark:border-outline-variant fixed top-0 max-w-[450px] w-full left-1/2 -translate-x-1/2 z-50 flex items-center px-margin-mobile h-16">
-        <button
-            aria-pressed="false"
-            class="flex items-center gap-2 rounded-full border border-outline-variant bg-surface px-3 py-2 text-navy-blue transition-colors active:opacity-80"
-            data-dev-mode-toggle
-            type="button">
-            <span class="material-symbols-outlined text-[18px]" data-icon="code">code</span>
-            <span class="font-label-md text-label-md whitespace-nowrap" data-i18n="common.devMode">Mode dev</span>
-        </button>
-        <div class="flex-grow flex items-center justify-center gap-4">
+        class="bg-surface dark:bg-surface-dim border-b border-ghost-gray dark:border-outline-variant fixed top-0 max-w-[450px] w-full left-1/2 -translate-x-1/2 z-50 flex items-center justify-between px-margin-mobile h-16">
+        <div class="min-w-0 flex-1">
             <h1
-                class="font-headline-sm text-headline-sm-mobile font-bold text-navy-blue dark:text-on-primary-fixed-variant truncate">
+                class="font-headline-sm text-headline-sm font-bold text-navy-blue dark:text-on-primary-fixed-variant truncate">
                 Simplifia</h1>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="ml-3 flex items-center gap-2">
             <!-- Voice Guidance Toggle -->
             <button aria-label="Guidage Audio Spatialisé"
                 class="relative group flex items-center justify-center p-2 rounded-full hover:bg-surface-container-low transition-colors text-outline">
@@ -209,9 +201,8 @@
     </header>
     <main
         class="flex-grow flex flex-col items-center justify-center px-margin-mobile pt-[96px] pb-28 w-full text-center">
-        <div
-            class="mb-stack-lg w-32 h-32 rounded-DEFAULT overflow-hidden bg-white border border-ghost-gray flex items-center justify-center mx-auto shadow-sm">
-            <img alt="Marianne Logo" class="w-24 h-24 object-contain"
+        <div class="mb-stack-lg flex items-center justify-center mx-auto">
+            <img alt="Marianne Logo" class="w-48 h-auto shadow-[0_10px_24px_rgba(0,0,0,0.16)]"
                 src="marianne.png" />
         </div>
         <h2
@@ -236,7 +227,7 @@
                 <span data-i18n="index.pasteText">Coller un texte</span>
             </button>
         </div>
-        <input accept="image/*,.pdf" class="hidden" data-dev-file-input type="file" />
+        <input accept="image/*" capture="environment" class="hidden" data-image-file-input type="file" />
         <div class="mt-stack-lg flex items-center gap-2 text-on-surface-variant text-label-md font-label-md">
             <span class="material-symbols-outlined text-[18px]" data-icon="shield">shield</span>
             <span data-i18n="index.privacyNote">Anonyme et sans sauvegarde</span>
