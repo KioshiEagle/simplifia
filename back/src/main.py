@@ -37,6 +37,10 @@ DATA_PATHS = {
     "impots": os.path.join(BASE_DIR, "data", "impots", "impots_knowledge_base_rag.jsonl"),
     "service-public": os.path.join(BASE_DIR, "data", "service-public", "corpus_rag_mises_en_demeure.jsonl")
 }
+IMAGE_ANALYSIS_UPSTREAM_URL = os.environ.get(
+    "IMAGE_ANALYSIS_UPSTREAM_URL",
+    "https://uncompromisingly-unpromiscuous-dede.ngrok-free.dev/image"
+)
 
 # Global in-memory document store
 documents: List[Dict[str, Any]] = []
@@ -145,6 +149,10 @@ class ChatQuery(BaseModel):
     domain: str = "all"
     history: List[ChatMessage] = []
     apiKey: Optional[str] = None
+
+class ImageAnalysisQuery(BaseModel):
+    image_b64: Optional[str] = None
+    image: Optional[str] = None
 
 def local_search(query_str: str, domain: str = "all", limit: int = 5) -> List[Dict[str, Any]]:
     """Perform quick TF-IDF RAG search."""
@@ -351,6 +359,57 @@ def api_chat(payload: ChatQuery):
         "answer": answer,
         "sources": results,
         "mode": "simulated_rag"
+    }
+
+@app.post("/api/image")
+def api_image(payload: ImageAnalysisQuery):
+    """Relay image analysis through the backend to avoid browser CORS issues."""
+    image_b64 = (payload.image_b64 or payload.image or "").strip()
+
+    if not image_b64:
+        raise HTTPException(status_code=400, detail="Image base64 manquante.")
+
+    try:
+        response = requests.post(
+            IMAGE_ANALYSIS_UPSTREAM_URL,
+            json={"image_b64": image_b64},
+            headers={"Content-Type": "application/json"},
+            timeout=60,
+        )
+    except requests.RequestException as e:
+        logger.error(f"Error calling upstream image analysis API: {e}")
+        raise HTTPException(status_code=502, detail="Service d'analyse d'image indisponible.")
+
+    try:
+        data = response.json()
+    except ValueError as e:
+        logger.error(f"Invalid JSON from upstream image analysis API: {e}")
+        raise HTTPException(
+            status_code=502,
+            detail="Le service d'analyse d'image a renvoyé une réponse invalide.",
+        )
+
+    result_type = data.get("type")
+    error_message = data.get("error") or data.get("detail")
+
+    if not response.ok:
+        detail = data.get("answer") or error_message or "Le service d'analyse d'image a renvoyé une erreur."
+        raise HTTPException(status_code=502, detail=detail)
+
+    answer = data.get("answer")
+
+    if isinstance(error_message, str) and error_message.strip() and (not isinstance(answer, str) or not answer.strip()):
+        raise HTTPException(status_code=502, detail=error_message)
+
+    if not isinstance(answer, str) or not answer.strip():
+        raise HTTPException(
+            status_code=502,
+            detail="Le service d'analyse d'image a renvoyé une réponse invalide.",
+        )
+
+    return {
+        "answer": answer,
+        "type": result_type if isinstance(result_type, str) else "success",
     }
 
 # Mount static frontend files

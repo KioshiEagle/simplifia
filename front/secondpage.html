@@ -178,20 +178,20 @@
     <main class="flex-grow pt-[80px] pb-32 px-margin-mobile w-full">
         <div class="mb-stack-md">
             <p class="font-body-lg text-body-lg text-on-surface-variant mb-2" data-i18n="second.summaryLabel">Résumé simplifié de votre document</p>
-            <h2 class="font-headline-md text-headline-md text-on-surface" data-i18n="second.documentTitle">Avis de mise en demeure</h2>
+            <h2 class="font-headline-md text-headline-md text-on-surface" data-analysis-document-title data-i18n="second.documentTitle">Avis de mise en demeure</h2>
         </div>
         <div class="flex flex-col gap-stack-md">
             <!-- Block 1: Le Problème -->
             <section class="bg-surface-container-lowest border border-ghost-gray rounded-xl p-stack-md">
                 <div class="flex items-start gap-3 mb-stack-sm">
-                    <span class="material-symbols-outlined text-marianne-red icon-fill mt-1" data-icon="error"
+                    <span class="material-symbols-outlined text-marianne-red icon-fill mt-1" data-analysis-section-icon data-icon="error"
                         data-weight="fill">error</span>
                     <div>
-                        <h3 class="font-headline-sm text-headline-sm text-on-surface" data-i18n="second.problemTitle">Le Problème</h3>
+                        <h3 class="font-headline-sm text-headline-sm text-on-surface" data-analysis-section-title data-i18n="second.problemTitle">Le Problème</h3>
                     </div>
                 </div>
                 <div class="pl-9">
-                    <p class="font-body-md text-body-md text-on-surface-variant" data-i18n="second.problemBody">
+                    <p class="font-body-md text-body-md text-on-surface-variant whitespace-pre-line" data-analysis-answer data-i18n="second.problemBody">
                         L'administration indique qu'il manque des documents justificatifs pour finaliser votre dossier
                         d'aide au logement pour l'année en cours. Sans ces documents, vos droits pourraient être
                         suspendus.
@@ -199,7 +199,7 @@
                 </div>
             </section>
             <!-- Block 2: La Solution -->
-            <section class="bg-surface-container-lowest border border-ghost-gray rounded-xl p-stack-md">
+            <section class="bg-surface-container-lowest border border-ghost-gray rounded-xl p-stack-md" data-analysis-static-section>
                 <div class="flex items-start gap-3 mb-stack-sm">
                     <span class="material-symbols-outlined text-navy-blue mt-1"
                         data-icon="check_circle">check_circle</span>
@@ -215,7 +215,7 @@
                 </div>
             </section>
             <!-- Block 3: Le Délai -->
-            <section class="bg-surface-container-lowest border border-ghost-gray rounded-xl p-stack-md">
+            <section class="bg-surface-container-lowest border border-ghost-gray rounded-xl p-stack-md" data-analysis-static-section>
                 <div class="flex items-start gap-3 mb-stack-sm">
                     <span class="material-symbols-outlined text-on-surface mt-1" data-icon="schedule">schedule</span>
                     <div>
