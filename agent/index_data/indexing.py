@@ -20,7 +20,7 @@ JSONL_PATH = "./back/src/index_data/files"
 CHUNK_SIZE = 800
 CHUNK_OVERLAP = 150
 
-CHROMA_DB_PATH = "./back/assets/chroma_db"
+CHROMA_DB_PATH = "../../assets/chroma_db"
 COLLECTION_NAME = "rag_collection"
 
 EMBEDDING_MODEL = "text-embedding-3-large"

@@ -5,15 +5,49 @@ from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 from langchain_core.tools import tool
 from langchain_mistralai import ChatMistralAI
 from mistralai.client import Mistral
+from langchain_community.vectorstores import Chroma
+from langchain_openai import OpenAIEmbeddings
+
 
 from back.src.config.config import SUMMARIZE_PROMPT, KEYWORDS_KEYWORDS_RAG_PROMPT, MODEL
-import back.src.index_data.indexing as ind
+
+SONL_PATH = "./back/src/index_data/files"
+
+CHUNK_SIZE = 800
+CHUNK_OVERLAP = 150
+
+CHROMA_DB_PATH = "../../assets/chroma_db"
+COLLECTION_NAME = "rag_collection"
+
+EMBEDDING_MODEL = "text-embedding-3-large"
+KEY = os.getenv("OPENAI_API_KEY")
+
+embeddings = OpenAIEmbeddings(model="text-embedding-3-large")
+
+def get_vectorstore():
+    """
+    Initialise la base Chroma.
+    Si elle existe déjà → chargement
+    Sinon → création vide
+    """
+
+    os.makedirs(CHROMA_DB_PATH, exist_ok=True)
+
+    vectordb = Chroma(
+        collection_name=COLLECTION_NAME,
+        persist_directory=CHROMA_DB_PATH,
+        embedding_function=embeddings
+    )
+
+    return vectordb
 
 load_dotenv()
 mistral_api_key = os.getenv("MISTRAL_API_KEY")
 
+
+
 llm = ChatMistralAI(api_key=mistral_api_key, model=MODEL)
-vector_store = ind.get_vectorstore()
+vector_store = get_vectorstore()
 
 def prepare_for_rag(original_text):
     """
