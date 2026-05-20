@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Simplifia - Analyse en cours</title>
+    <title data-i18n="loader.browserTitle">Simplifia</title>
     <!-- Google Fonts: Inter & Material Symbols -->
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
@@ -145,9 +145,12 @@
                 </span>
             </div>
             <!-- Title -->
-            <h1 class="font-headline-md text-headline-md text-navy-blue text-center mb-stack-lg">
-                Analyse en cours...
+            <h1 class="font-headline-md text-headline-md text-navy-blue text-center mb-stack-lg" data-i18n="loader.title">
+                Simplifia
             </h1>
+            <p class="font-body-md text-body-md text-on-surface-variant text-center mb-stack-md" data-i18n="loader.subtitle">
+                Analyse en cours...
+            </p>
             <!-- Vertical Checklist -->
             <div class="flex flex-col gap-stack-sm w-full max-w-sm" id="steps-container">
                 <!-- Step 1: Completed -->
@@ -155,7 +158,7 @@
                     <span class="step-icon material-symbols-outlined text-navy-blue animate-spin shrink-0" style="font-size: 28px;">
                         progress_activity
                     </span>
-                    <span class="step-text font-body-md text-body-md text-navy-blue font-semibold">
+                    <span class="step-text font-body-md text-body-md text-navy-blue font-semibold" data-i18n="loader.step1" data-step-key="loader.step1">
                         Extraction du texte
                     </span>
                 </div>
@@ -164,7 +167,7 @@
                     <span class="step-icon material-symbols-outlined text-outline-variant shrink-0" style="font-size: 28px;">
                         radio_button_unchecked
                     </span>
-                    <span class="step-text font-body-md text-body-md text-on-surface-variant">
+                    <span class="step-text font-body-md text-body-md text-on-surface-variant" data-i18n="loader.step2" data-step-key="loader.step2">
                         Anonymisation de vos données (RGPD)
                     </span>
                 </div>
@@ -173,7 +176,7 @@
                     <span class="step-icon material-symbols-outlined text-outline-variant shrink-0" style="font-size: 28px;">
                         radio_button_unchecked
                     </span>
-                    <span class="step-text font-body-md text-body-md text-on-surface-variant">
+                    <span class="step-text font-body-md text-body-md text-on-surface-variant" data-i18n="loader.step3" data-step-key="loader.step3">
                         Synthèse par l'IA souveraine
                     </span>
                 </div>
@@ -184,55 +187,60 @@
             <span class="material-symbols-outlined" style="font-size: 18px;">
                 lock
             </span>
-            <span class="font-label-md text-label-md">
+            <span class="font-label-md text-label-md" data-i18n="loader.secureConnection">
                 Connexion sécurisée
             </span>
         </div>
     </div>
 
+    <script src="i18n.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const step1 = document.getElementById("step-1");
             const step2 = document.getElementById("step-2");
             const step3 = document.getElementById("step-3");
 
-            function setCompleted(stepElement, text) {
+            function getStepLabel(stepElement) {
+                return window.GovAppI18n.t(stepElement.querySelector(".step-text").dataset.stepKey);
+            }
+
+            function setCompleted(stepElement) {
                 stepElement.className = "flex flex-row items-center gap-gutter-mobile p-unit";
                 stepElement.querySelector(".step-icon").className = "step-icon material-symbols-outlined text-[#16a34a] icon-fill shrink-0";
                 stepElement.querySelector(".step-icon").textContent = "check_circle";
                 stepElement.querySelector(".step-text").className = "step-text font-body-md text-body-md text-on-surface";
-                stepElement.querySelector(".step-text").textContent = text;
+                stepElement.querySelector(".step-text").textContent = getStepLabel(stepElement);
             }
 
-            function setInProgress(stepElement, text) {
+            function setInProgress(stepElement) {
                 stepElement.className = "flex flex-row items-center gap-gutter-mobile p-unit bg-surface-container-low rounded-lg border border-ghost-gray";
                 stepElement.querySelector(".step-icon").className = "step-icon material-symbols-outlined text-navy-blue animate-spin shrink-0";
                 stepElement.querySelector(".step-icon").textContent = "progress_activity";
                 stepElement.querySelector(".step-text").className = "step-text font-body-md text-body-md text-navy-blue font-semibold";
-                stepElement.querySelector(".step-text").textContent = text;
+                stepElement.querySelector(".step-text").textContent = getStepLabel(stepElement);
             }
 
             // Step 1 is in progress initially.
             // After 1.2 seconds, complete Step 1 and start Step 2
             setTimeout(() => {
-                setCompleted(step1, "Extraction du texte");
-                setInProgress(step2, "Anonymisation de vos données (RGPD)");
+                setCompleted(step1);
+                setInProgress(step2);
             }, 1200);
 
             // After 2.4 seconds, complete Step 2 and start Step 3
             setTimeout(() => {
-                setCompleted(step2, "Anonymisation de vos données (RGPD)");
-                setInProgress(step3, "Synthèse par l'IA souveraine");
+                setCompleted(step2);
+                setInProgress(step3);
             }, 2400);
 
             // After 3.6 seconds, complete Step 3
             setTimeout(() => {
-                setCompleted(step3, "Synthèse par l'IA souveraine");
+                setCompleted(step3);
             }, 3600);
 
             // After 4.2 seconds, redirect to secondpage.html
             setTimeout(() => {
-                window.location.href = "secondpage.html";
+                window.location.href = window.GovAppI18n.urlFor("secondpage.html");
             }, 4200);
         });
     </script>

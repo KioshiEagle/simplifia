@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Comprendre mon courrier - Action</title>
+    <title data-i18n="three.browserTitle">Simplifia</title>
     <!-- Material Symbols -->
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
@@ -138,14 +138,47 @@
         <!-- JSON explicitly defined styles applied directly as structural commands -->
         <header
             class="bg-surface dark:bg-surface-dim fixed top-0 max-w-[450px] w-full left-1/2 -translate-x-1/2 z-50 border-b border-ghost-gray dark:border-outline-variant flex items-center px-margin-mobile h-16">
-            <button aria-label="Retour"
-                onclick="window.location.href='secondpage.html'"
-                class="mr-4 text-navy-blue dark:text-primary-fixed hover:bg-surface-container-low dark:hover:bg-surface-container-high active:opacity-70 transition-opacity rounded-full p-2 flex items-center justify-center">
-            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+            <button class="min-w-0 flex-1 text-left transition-opacity active:opacity-80" data-app-link="index.html" type="button">
+            <h1 class="font-headline-sm text-headline-sm font-bold text-navy-blue dark:text-primary-fixed truncate" data-i18n="three.headerTitle">
+                Simplifia
+            </h1>
         </button>
-        <h1 class="font-headline-sm text-headline-sm font-bold text-navy-blue dark:text-primary-fixed truncate">
-            Comprendre mon courrier
-        </h1>
+        <div class="ml-3 relative" data-language-selector>
+            <button
+                aria-expanded="false"
+                aria-haspopup="true"
+                class="flex items-center gap-2 px-3 py-1.5 rounded border border-transparent hover:border-outline-variant hover:bg-surface-container-low transition-colors text-navy-blue"
+                data-language-trigger
+                type="button">
+                <span class="material-symbols-outlined text-[18px]" data-icon="language">language</span>
+                <span class="font-label-md text-label-md" data-language-current-label>Français</span>
+                <span class="material-symbols-outlined text-[16px]" data-icon="expand_more">expand_more</span>
+            </button>
+            <div
+                class="hidden absolute top-full right-0 mt-2 bg-surface border border-ghost-gray shadow-lg rounded-lg py-1 min-w-[180px] z-50"
+                data-language-menu>
+                <button class="w-full flex items-center gap-3 px-4 py-2 hover:bg-surface-container-low text-left font-label-md transition-colors" data-language-option="fr" type="button">
+                    <span class="inline-flex h-5 w-5 items-center justify-center rounded-full border border-outline bg-transparent text-[10px] font-semibold uppercase text-on-surface-variant" data-language-badge>FR</span>
+                    <span>Français</span>
+                    <span class="material-symbols-outlined text-[18px] invisible ml-auto" data-language-check>check</span>
+                </button>
+                <button class="w-full flex items-center gap-3 px-4 py-2 hover:bg-surface-container-low text-left font-label-md transition-colors" data-language-option="en" type="button">
+                    <span class="inline-flex h-5 w-5 items-center justify-center rounded-full border border-outline bg-transparent text-[10px] font-semibold uppercase text-on-surface-variant" data-language-badge>EN</span>
+                    <span>English</span>
+                    <span class="material-symbols-outlined text-[18px] invisible ml-auto" data-language-check>check</span>
+                </button>
+                <button class="w-full flex items-center gap-3 px-4 py-2 hover:bg-surface-container-low text-left font-label-md transition-colors" data-language-option="es" type="button">
+                    <span class="inline-flex h-5 w-5 items-center justify-center rounded-full border border-outline bg-transparent text-[10px] font-semibold uppercase text-on-surface-variant" data-language-badge>ES</span>
+                    <span>Español</span>
+                    <span class="material-symbols-outlined text-[18px] invisible ml-auto" data-language-check>check</span>
+                </button>
+                <button class="w-full flex items-center gap-3 px-4 py-2 hover:bg-surface-container-low text-left font-label-md transition-colors" data-language-option="ar" type="button">
+                    <span class="inline-flex h-5 w-5 items-center justify-center rounded-full border border-outline bg-transparent text-[10px] font-semibold uppercase text-on-surface-variant" data-language-badge>AR</span>
+                    <span>العربية</span>
+                    <span class="material-symbols-outlined text-[18px] invisible ml-auto" data-language-check>check</span>
+                </button>
+            </div>
+        </div>
     </header>
     <!-- Main Content Canvas -->
     <!-- Suppressed BottomNavBar due to Task-Focused 'Back' flow -->
@@ -156,11 +189,11 @@
             <div class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-navy-blue"
                     style="font-variation-settings: 'FILL' 0;">edit_document</span>
-                <h2 class="font-headline-md text-headline-md text-on-surface">Modèle de réponse</h2>
+                <h2 class="font-headline-md text-headline-md text-on-surface" data-i18n="three.replyTemplateTitle">Modèle de réponse</h2>
             </div>
             <div class="bg-surface border border-ghost-gray rounded-DEFAULT flex flex-col flex-grow">
                 <div class="p-6 bg-reading-surface flex-grow rounded-t-DEFAULT">
-                    <p class="font-body-md text-body-md text-on-surface-variant whitespace-pre-line">Madame, Monsieur,
+                    <p class="font-body-md text-body-md text-on-surface-variant whitespace-pre-line" data-i18n="three.replyTemplateBody">Madame, Monsieur,
 
                         Suite à votre courrier en date du [Date], je vous informe que les documents demandés ont bien
                         été téléversés sur mon espace personnel.
@@ -174,10 +207,10 @@
                     <!-- Secondary Button Style -->
                     <button
                         class="border-2 border-navy-blue text-navy-blue bg-transparent hover:bg-surface-container-low active:opacity-80 transition-colors px-6 py-3 rounded-DEFAULT font-label-lg text-label-lg flex items-center gap-2"
-                        onclick="alert('Texte copié dans le presse-papiers.')">
+                        onclick="alert(window.GovAppI18n.t('three.copyFeedback'))">
                         <span class="material-symbols-outlined"
                             style="font-variation-settings: 'FILL' 0;">content_copy</span>
-                        Copier
+                        <span data-i18n="three.copyButton">Copier</span>
                     </button>
                 </div>
             </div>
@@ -187,7 +220,7 @@
             <div class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-navy-blue"
                     style="font-variation-settings: 'FILL' 0;">store</span>
-                <h2 class="font-headline-md text-headline-md text-on-surface">Besoin d'aide en personne ?</h2>
+                <h2 class="font-headline-md text-headline-md text-on-surface" data-i18n="three.helpTitle">Besoin d'aide en personne ?</h2>
             </div>
             <div
                 class="bg-surface border border-ghost-gray rounded-DEFAULT flex flex-col h-[500px] md:h-full overflow-hidden">
@@ -217,7 +250,8 @@
                                 12 rue de la République
                             </p>
                             <p
-                                class="font-label-md text-label-md text-navy-blue mt-2 inline-flex items-center bg-primary-fixed px-2 py-1 rounded-DEFAULT">
+                                class="font-label-md text-label-md text-navy-blue mt-2 inline-flex items-center bg-primary-fixed px-2 py-1 rounded-DEFAULT"
+                                data-i18n="three.openUntil">
                                 Ouvert jusqu'à 17h00
                             </p>
                         </div>
@@ -227,13 +261,14 @@
                         class="mt-4 bg-navy-blue text-on-tertiary hover:opacity-90 active:scale-[0.98] transition-all w-full h-12 rounded-DEFAULT font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm">
                         <span class="material-symbols-outlined"
                             style="font-variation-settings: 'FILL' 0;">directions</span>
-                        S'y rendre
+                        <span data-i18n="three.directions">S'y rendre</span>
                     </button>
                 </div>
             </div>
         </section>
     </main>
     </div>
+    <script src="i18n.js"></script>
 </body>
 
 </html>
