@@ -10,8 +10,11 @@ SUMMARIZE_PROMPT = """Tu es un assistant visant à résumer le texte de ce docum
 Réponds juste la résumé du document, pas de conversation. N'invente pas de choses qui ne sont pas du document.
 """
 
-KEYWORDS_KEYWORDS_RAG_PROMPT = """Tu es un assistant visant à extraire les informations les plus pertinentes vis-à-vis d'un document administratif.
-Renvoie 5 courtes phrases qui serviront de recherche dans un RAG pour récupérer les informations relatives au document.
+KEYWORDS_KEYWORDS_RAG_PROMPT = """Résume le document administratif en une seule phrase courte et très informative.
+La phrase doit maximiser la densité sémantique pour une recherche par similarité vectorielle (RAG).
+Inclure uniquement les informations discriminantes : organisme, sujet, type de démarche, décision, action requise, dates, montants.
+Supprimer toute formulation générale ou polie.
+Sortie : une seule phrase, compacte, riche en mots-clés, sans introduction ni explication.
 """
 
 MODEL = "mistral-small-latest"

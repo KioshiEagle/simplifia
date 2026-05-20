@@ -28,9 +28,9 @@ def prepare_for_rag(original_text):
         human_message
     ]
 
-    keywords = llm.invoke(messages)
+    sentence = llm.invoke(messages)
 
-    print(keywords)
+    print(sentence)
     """
     resume = ""
     retrieved_docs = vector_store.similarity_search(resume, k=3)
