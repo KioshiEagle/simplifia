@@ -1,6 +1,7 @@
 import logging
-import os
 import shutil
+import os
+
 """
 Keeping cache clean at every startup to prevent high storage usage.
 """

@@ -4,7 +4,7 @@ from typing import Dict, Annotated, List, TypedDict
 import logging
 from langgraph.graph import add_messages
 
-from src.dataclass.dataclass import ImageEndpointBase
+from ..dataclass.dataclass import ImageEndpointBase
 
 logging.basicConfig(
     level=logging.DEBUG,

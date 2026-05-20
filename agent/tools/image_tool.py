@@ -6,10 +6,10 @@ from langchain_core.tools import tool
 from langchain_mistralai import ChatMistralAI
 from mistralai.client import Mistral
 
-from back.src.network import sessions as sessionFile
-from back.src.network.sessions import ConversationState
+from ..network import sessions as sessionFile
+from ..network.sessions import ConversationState
 
-from back.src.config.config import OCR_MODEL, OCR_PROMPT, OCR_IMAGE_TYPE, MODEL
+from ..config.config import OCR_MODEL, OCR_PROMPT, OCR_IMAGE_TYPE, MODEL
 
 load_dotenv()
 
@@ -42,6 +42,10 @@ def image_tool(uuid: str) -> str:
     session: ConversationState = sessionFile.get_session(uuid)
     # session["image"] is an ImageEndpointBase instance (pydantic BaseModel)
     b64: str = session["image"].image_b64
+    print("===")
+    print("OCR en cours")
+    print("===")
+
 
     if b64 == "" or b64 is None:
         return "No images found for this user session."
@@ -66,4 +70,6 @@ def image_tool(uuid: str) -> str:
         if len(extraction.pages) == 0:
             return "No text has been retrieved from the document."
         else:
+            print("OCR fini")
+            print(f"Texte\n {extraction.pages[0].markdown}")
             return extraction.pages[0].markdown

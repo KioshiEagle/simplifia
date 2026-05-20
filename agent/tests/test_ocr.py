@@ -1,7 +1,7 @@
 from langchain_core.messages import HumanMessage
 
-from back.src.agents.MainAgent import MainAgent
-from back.src.network import sessions as sessionFile
+from agents.MainAgent import MainAgent
+from network import sessions as sessionFile
 import base64
 import os
 path = os.path.abspath(os.getcwd())

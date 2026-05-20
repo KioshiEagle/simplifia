@@ -9,9 +9,9 @@ from langgraph.graph import StateGraph
 from dotenv import load_dotenv
 from mistralai.client import Mistral
 
-from back.src.config.config import MODEL, INITIAL_PROMPT
-from back.src.network.sessions import ConversationState
-from back.src.tools.tools import tools, tools_by_name
+from ..config.config import MODEL, INITIAL_PROMPT
+from ..network.sessions import ConversationState
+from ..tools.tools import tools, tools_by_name
 
 # Configure logging
 logger = logging.getLogger(__name__)
@@ -66,6 +66,7 @@ class MainAgent:
 
     def llm_call(self, state: ConversationState):
         """LLM decides whether to call a tool or not"""
+        print("Call LLM")
 
         user_uuid = state.get('uuid', 'unknown')
         if user_uuid == "unknown":
