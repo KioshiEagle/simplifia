@@ -9,7 +9,7 @@ path = os.path.abspath(os.getcwd())
 agent = MainAgent()
 
 
-with open("../../assets/img/notif_dettes.png", "rb") as img_file:
+with open("../../assets/img/mise_demeure.png", "rb") as img_file:
     encoded_string = base64.b64encode(img_file.read())
 
 generated_uuid_id = sessionFile.new_session(encoded_string)
@@ -24,3 +24,4 @@ result = agent.agent.invoke({
 
 final_message = result["messages"][-1]
 answer = final_message.content if hasattr(final_message, 'content') else str(final_message)
+print(answer)

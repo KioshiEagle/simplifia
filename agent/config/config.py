@@ -10,11 +10,22 @@ SUMMARIZE_PROMPT = """Tu es un assistant visant à résumer le texte de ce docum
 Réponds juste la résumé du document, pas de conversation. N'invente pas de choses qui ne sont pas du document.
 """
 
-KEYWORDS_KEYWORDS_RAG_PROMPT = """Résume le document administratif en une seule phrase courte et très informative.
-La phrase doit maximiser la densité sémantique pour une recherche par similarité vectorielle (RAG).
-Inclure uniquement les informations discriminantes : organisme, sujet, type de démarche, décision, action requise, dates, montants.
-Supprimer toute formulation générale ou polie.
-Sortie : une seule phrase, compacte, riche en mots-clés, sans introduction ni explication.
+KEYWORDS_KEYWORDS_RAG_PROMPT = """Tu es un assistant spécialisé dans la compréhension de courriers administratifs.
+Ta tâche est de produire un résumé en une seule phrase courte du document fourni.
+
+Le résumé doit être optimisé pour une recherche par similarité vectorielle (RAG) : il doit donc contenir les concepts clés, entités importantes (organismes, types de démarches, montants, dates, décisions) et les mots-clés significatifs du document.
+
+Ne fais pas de reformulation vague ou générique. Évite les phrases creuses.
+
+Contraintes obligatoires :
+Ne met pas d'informations concernant l'identité du destinataire, les montants et les dates
+Une seule phrase
+Pas plus de 40 à 60 mots environ
+Style neutre, informatif, dense en information
+Conserve les termes administratifs exacts quand ils sont importants
+Inclure si possible : objet du courrier, organisme émetteur, action demandée ou décision
+
+Objectif : produire une représentation compacte du document permettant une recherche efficace par similarité sémantique dans une base vectorielle.
 """
 
 MODEL = "mistral-small-latest"

@@ -72,13 +72,7 @@ def prepare_for_rag(original_text):
         (f"Source: {doc.metadata}\nContent: {doc.page_content}\n\n\n")
         for doc in retrieved_docs
     )
-    return serialized, retrieved_docs
-
-def plongement_vectoriel():
-    pass
-
-def retrieval():
-    pass
+    return serialized
 
 @tool
 def rag_tool(text_extraction):
@@ -90,6 +84,6 @@ def rag_tool(text_extraction):
         text_extraction (str): The text extracted from the document image provided by the user.
 
     Returns:
-        str: A summary of related information about the extracted text.
+        str: A serialized summary of all information about the extracted text.
     """
     return prepare_for_rag(original_text=text_extraction)
