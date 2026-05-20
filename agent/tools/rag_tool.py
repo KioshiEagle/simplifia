@@ -1,7 +1,7 @@
 import os
 
 from dotenv import load_dotenv
-from langchain_core.messages import SystemMessage, HumanMessage
+from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 from langchain_core.tools import tool
 from langchain_mistralai import ChatMistralAI
 from mistralai.client import Mistral
@@ -28,29 +28,17 @@ def prepare_for_rag(original_text):
         human_message
     ]
 
-    sentence = llm.invoke(messages)
+    sentence : AIMessage = llm.invoke(messages)
 
     print(sentence)
     
-    resume = sentence
+    resume = sentence.content
     retrieved_docs = vector_store.similarity_search(resume, k=3)
     serialized = "\n\n".join(
         (f"Source: {doc.metadata}\nContent: {doc.page_content}\n\n\n")
         for doc in retrieved_docs
     )
     return serialized, retrieved_docs
-    
-
-def prepare_for_rag():
-    # Résumé de l'extraction du document
-
-    # Sélection de N questions à poser au rag
-        # Pour chaque question, plongement vectoriel
-        # Chercher dans espace vectorisé par RAG
-        # Ajouter réponse retrieval dans une liste de sources
-
-    # Renvoyer liste de sources
-    return "Test"
 
 def plongement_vectoriel():
     pass
