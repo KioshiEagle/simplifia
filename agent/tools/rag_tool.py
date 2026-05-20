@@ -31,15 +31,15 @@ def prepare_for_rag(original_text):
     sentence = llm.invoke(messages)
 
     print(sentence)
-    """
-    resume = ""
+    
+    resume = sentence
     retrieved_docs = vector_store.similarity_search(resume, k=3)
     serialized = "\n\n".join(
         (f"Source: {doc.metadata}\nContent: {doc.page_content}\n\n\n")
         for doc in retrieved_docs
     )
     return serialized, retrieved_docs
-    """
+    
 
 def prepare_for_rag():
     # Résumé de l'extraction du document
