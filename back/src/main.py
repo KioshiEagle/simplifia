@@ -37,10 +37,7 @@ DATA_PATHS = {
     "impots": os.path.join(BASE_DIR, "data", "impots", "impots_knowledge_base_rag.jsonl"),
     "service-public": os.path.join(BASE_DIR, "data", "service-public", "corpus_rag_mises_en_demeure.jsonl")
 }
-IMAGE_ANALYSIS_UPSTREAM_URL = os.environ.get(
-    "IMAGE_ANALYSIS_UPSTREAM_URL",
-    "https://uncompromisingly-unpromiscuous-dede.ngrok-free.dev/image"
-)
+IMAGE_ANALYSIS_UPSTREAM_URL = os.environ.get("IMAGE_ANALYSIS_UPSTREAM_URL")
 
 # Global in-memory document store
 documents: List[Dict[str, Any]] = []
@@ -368,6 +365,9 @@ def api_image(payload: ImageAnalysisQuery):
 
     if not image_b64:
         raise HTTPException(status_code=400, detail="Image base64 manquante.")
+
+    if not IMAGE_ANALYSIS_UPSTREAM_URL:
+        raise HTTPException(status_code=503, detail="Service d'analyse d'image non configuré.")
 
     try:
         response = requests.post(

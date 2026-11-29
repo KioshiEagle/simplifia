@@ -1,0 +1,11 @@
+# Les fichiers de données contiennent des URL publiques Firebase Storage (paramètre token=)
+# reprises de service-public.fr : ce ne sont pas des secrets.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Données publiques service-public.fr"
+paths = [
+  '''^data/service-public/''',
+  '''^back/src/index_data/''',
+]
