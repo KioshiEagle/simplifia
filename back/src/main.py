@@ -25,7 +25,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -221,7 +221,7 @@ def api_search(payload: SearchQuery):
 
 def call_gemini_api(api_key: str, system_prompt: str, prompt: str, history: List[ChatMessage]) -> str:
     """Call Google Generative AI API using secure direct REST calls."""
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
     
     # Format message history for Gemini API API
     contents = []
@@ -248,7 +248,7 @@ def call_gemini_api(api_key: str, system_prompt: str, prompt: str, history: List
         }
     }
     
-    headers = {"Content-Type": "application/json"}
+    headers = {"Content-Type": "application/json", "x-goog-api-key": api_key}
     
     try:
         response = requests.post(url, json=payload, headers=headers, timeout=30)
