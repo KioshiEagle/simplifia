@@ -4,6 +4,16 @@ Simplifia aide un particulier qui reçoit un courrier officiel (avis de contrave
 à comprendre ce qu'on lui demande, avant quelle date et comment répondre. Projet réalisé en équipe lors d'un
 hackathon IA en mai 2026.
 
+![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?logo=langchain&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white)
+![Licence MIT](https://img.shields.io/badge/licence-MIT-green)
+![Statut : archivé](https://img.shields.io/badge/statut-archiv%C3%A9-lightgrey)
+
+> Prototype réalisé pendant un hackathon : **ce n'est pas un service officiel de l'État**. L'identité visuelle
+> reprend celle des sites publics pour les besoins de la maquette.
+
 ## Le problème
 Les courriers de l'administration sont rédigés dans un jargon dense : délais, voies de recours et démarches à
 suivre sont difficiles à repérer, surtout pour les personnes peu à l'aise avec le français administratif.
@@ -17,17 +27,43 @@ suivre sont difficiles à repérer, surtout pour les personnes peu à l'aise ave
 Les réponses s'appuient sur une base de connaissances construite à partir des sites publics de l'ANTAI,
 d'impots.gouv.fr et de service-public.fr, et citent les pages officielles.
 
+## Aperçu
+
+Parcours sur mobile. Les écrans de résultat montrent ici le contenu de démonstration de la maquette ; avec le
+service `agent/` lancé, ils affichent l'analyse du courrier photographié.
+
+| Accueil | Analyse | Résumé | Modèle de réponse |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/img/accueil.png" width="200" alt="Écran d'accueil : prendre en photo ou coller un texte"> | <img src="docs/img/analyse.png" width="200" alt="Écran d'analyse en cours"> | <img src="docs/img/resume.png" width="200" alt="Résumé : le problème et la solution"> | <img src="docs/img/reponse.png" width="200" alt="Modèle de réponse à copier"> |
+
+<table>
+<tr>
+<td width="50%" align="center">
+<img src="data/exemples/mise_demeure_photo.png" width="300" alt="Photo d'un courrier fictif de mise en demeure"><br>
+<sub>Exemple de courrier en entrée (fictif, jargon volontairement dense)</sub>
+</td>
+<td width="50%" align="center">
+<img src="docs/img/accueil_ar.png" width="200" alt="Écran d'accueil en arabe, mise en page de droite à gauche"><br>
+<sub>Interface en arabe, mise en page de droite à gauche</sub>
+</td>
+</tr>
+</table>
+
 ## Architecture
 
-```
-            ┌──────────────┐   /api/chat, /api/search    ┌────────────────────────┐
-  PWA  ───▶ │  back/src    │ ──── TF-IDF + Gemini ─────▶ │ corpus data/*.jsonl    │
- (front/)   │  FastAPI     │                             └────────────────────────┘
-            │  port 8000   │   /api/image (relais)       ┌────────────────────────┐
-            └──────┬───────┘ ──────────────────────────▶ │ agent/  FastAPI 8001   │
-                   │                                     │ OCR Mistral → agent    │
-                   │                                     │ LangGraph → RAG Chroma │
-                   └─ sert aussi les fichiers du front   └────────────────────────┘
+```mermaid
+flowchart LR
+    U([Usager]) --> PWA["PWA<br/>front/"]
+    PWA -->|"/api/chat"| API["API principale<br/>back/src · FastAPI :8000"]
+    API --> TFIDF[("Index TF-IDF<br/>data/*.jsonl")]
+    API -.->|"facultatif"| GEM["Gemini 2.5 Flash"]
+    PWA -->|"/api/image"| API
+    API -->|"relais"| AG["Service agent<br/>agent/ · FastAPI :8001"]
+    AG --> OCR["OCR Mistral"]
+    AG --> LG["Agent LangGraph<br/>Mistral Small"]
+    LG --> CH[("ChromaDB<br/>embeddings OpenAI")]
+    ETL["etl/<br/>scraping + conversion"] --> TFIDF
+    ETL --> CH
 ```
 
 ```
