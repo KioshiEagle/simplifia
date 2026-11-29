@@ -1,4 +1,4 @@
-// Service Worker for CivicAssist.IA PWA
+// Service Worker for Simplifia PWA
 const CACHE_NAME = "civicassist-v1";
 const ASSETS_TO_CACHE = [
   "/",

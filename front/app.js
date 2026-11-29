@@ -1,4 +1,4 @@
-// CivicAssist.IA Frontend Client Application
+// Simplifia Frontend Client Application
 document.addEventListener("DOMContentLoaded", () => {
   // Application State
   let currentDomain = "all";

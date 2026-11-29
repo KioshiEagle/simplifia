@@ -12,10 +12,10 @@ import requests
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger("CivicAssistBackend")
+logger = logging.getLogger("SimplifiaBackend")
 
 app = FastAPI(
-    title="CivicAssist.IA API",
+    title="Simplifia API",
     description="RAG Search Portal & PWA for French Public Services (ANTAI, Impôts, Service-Public)",
     version="1.0.0",
     docs_url="/docs"
@@ -300,7 +300,7 @@ def api_chat(payload: ChatQuery):
     # If API Key is configured, run Gemini RAG
     if api_key:
         system_prompt = (
-            "Vous êtes CivicAssist.IA, un assistant virtuel d'aide administrative française premium. "
+            "Vous êtes Simplifia, un assistant virtuel d'aide administrative française premium. "
             "Vous assistez les citoyens de façon claire, rassurante et professionnelle.\n\n"
             "Règles strictes :\n"
             "1. Répondez UNIQUEMENT en français en vous basant sur le contexte fourni ci-dessous.\n"
@@ -340,7 +340,7 @@ def api_chat(payload: ChatQuery):
         liens_str = f"- [Consulter la page officielle de référence]({best_doc.get('url')})"
         
     answer = (
-        f"🔍 **[CivicAssist - Recherche Locale active]**\n\n"
+        f"🔍 **[Simplifia - Recherche locale active]**\n\n"
         f"Voici les informations officielles extraites de la base de données **{source_name}** concernant votre demande :\n\n"
         f"### {title}\n\n"
         f"{best_doc.get('contenu')}\n\n"
@@ -349,7 +349,7 @@ def api_chat(payload: ChatQuery):
         f"### 🔗 Liens & Démarches utiles :\n"
         f"{liens_str}\n\n"
         f"---\n"
-        f"*💡 Note : CivicAssist.IA fonctionne actuellement en mode local optimisé car aucune clé Gemini n'est configurée. Pour obtenir des réponses rédigées dynamiquement par l'IA, ajoutez votre clé Gemini sécurisée dans les Réglages.*"
+        f"*💡 Note : Simplifia fonctionne actuellement en mode local optimisé car aucune clé Gemini n'est configurée. Pour obtenir des réponses rédigées dynamiquement par l'IA, ajoutez votre clé Gemini sécurisée dans les Réglages.*"
     )
     
     return {

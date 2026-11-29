@@ -1,6 +1,6 @@
 {
-  "name": "CivicAssist.IA",
-  "short_name": "CivicAssist",
+  "name": "Simplifia",
+  "short_name": "Simplifia",
   "description": "Assistant Intelligent des Démarches Administratives Françaises (ANTAI, Impôts, Service-Public)",
   "start_url": "/",
   "display": "standalone",
