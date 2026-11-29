@@ -7,5 +7,4 @@ useDefault = true
 description = "Données publiques service-public.fr"
 paths = [
   '''^data/service-public/''',
-  '''^back/src/index_data/''',
 ]

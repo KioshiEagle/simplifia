@@ -22,6 +22,7 @@ d'impots.gouv.fr et de service-public.fr, et citent les pages officielles.
 ```
 etl/        scraping (Playwright, BeautifulSoup) et conversion XML → JSONL / Markdown pour le RAG
 data/       corpus produits par l'ETL (ANTAI, impôts, fiches service-public « mises en demeure »)
+data/exemples/  deux mises en demeure fictives pour tester l'application
 back/src/   API FastAPI : index TF-IDF en mémoire, génération avec Gemini 2.5 Flash, relais d'analyse d'image
 front/      PWA en HTML / CSS / JavaScript natif, servie par le backend
 ```
@@ -82,8 +83,12 @@ Prototype de hackathon, pas une application de production :
 - la recherche est un TF-IDF simple, sans base vectorielle ;
 - les réponses ne remplacent pas un conseil juridique.
 
+Les courriers de `data/exemples/` sont **fictifs** (personne, adresse et références inventées) et ne
+proviennent pas de l'administration.
+
 ## Équipe
-Aurélien Duvet, Théo Audurier, Ibrahim Bué et Jean-Charles Vente (interface PWA et coordination).
+Aurélien Duvet, Théo Audurier, Ibrahim Bué et Jean-Charles Vente (interface PWA, première version de l'API
+et coordination).
 
 ## Statut
 Archivé : projet de hackathon, non maintenu.
