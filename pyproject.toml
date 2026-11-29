@@ -13,3 +13,17 @@ dependencies = [
     "pdfplumber",
     "playwright",
 ]
+
+[project.optional-dependencies]
+# Service d'analyse de photo (agent/) : OCR Mistral, agent LangGraph, RAG ChromaDB
+agent = [
+    "chromadb==1.5.9",
+    "langchain==1.3.1",
+    "langchain-community>=0.4.1",
+    "langchain-mistralai>=1.1.4",
+    "langchain-openai>=1.2.1",
+    "langchain-text-splitters>=1.1.2",
+    "langgraph",
+    "mistralai>=2.4.5",
+    "python-dotenv>=1.2.2",
+]
