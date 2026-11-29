@@ -1,4 +1,5 @@
-import json, os
+import json
+import os
 from typing import List, Dict
 
 from langchain_core.documents import Document
@@ -7,7 +8,8 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import Chroma
 from langchain_openai import OpenAIEmbeddings
 from dotenv import load_dotenv
-from pathlib import Path
+
+from ..config.config import CHROMA_DB_PATH, COLLECTION_NAME, CORPUS_FILES, EMBEDDING_MODEL
 
 
 load_dotenv()
@@ -15,22 +17,14 @@ load_dotenv()
 # =========================
 # CONFIG
 # =========================
-JSONL_PATH = "./files"
-
 CHUNK_SIZE = 800
 CHUNK_OVERLAP = 150
-
-CHROMA_DB_PATH = "../../../assets/chroma_db"
-COLLECTION_NAME = "rag_collection"
-
-EMBEDDING_MODEL = "text-embedding-3-large"
-KEY = os.getenv("OPENAI_API_KEY")
 
 
 # =========================
 # INIT EMBEDDINGS
 # =========================
-embeddings = OpenAIEmbeddings(model="text-embedding-3-large")
+embeddings = OpenAIEmbeddings(model=EMBEDDING_MODEL)
 
 
 # =========================
@@ -135,13 +129,10 @@ def get_vectorstore():
 # INGESTION
 # =========================
 def ingest(vectordb: Chroma):
-    import os
-    import glob
-
-    jsonl_files = glob.glob(os.path.join(JSONL_PATH, "*.jsonl"))
+    jsonl_files = [str(p) for p in CORPUS_FILES if p.exists()]
 
     if not jsonl_files:
-        print(f"Aucun fichier .jsonl trouvé dans {JSONL_PATH}")
+        print("Aucun corpus .jsonl trouvé dans data/")
         return
 
     all_documents = []
@@ -168,7 +159,6 @@ def ingest(vectordb: Chroma):
 
         print(f"Added batch {i} → {i + len(batch)}")
 
-    vectordb.persist()
 
     print("Ingestion terminée 🚀")
 

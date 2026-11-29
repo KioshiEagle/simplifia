@@ -1,4 +1,3 @@
-import os
 import logging
 from typing import Literal
 
@@ -7,7 +6,6 @@ from langchain_mistralai import ChatMistralAI
 from langgraph.constants import END, START
 from langgraph.graph import StateGraph
 from dotenv import load_dotenv
-from mistralai.client import Mistral
 
 from ..config.config import MODEL, INITIAL_PROMPT
 from ..network.sessions import ConversationState
@@ -15,14 +13,10 @@ from ..tools.tools import tools, tools_by_name
 
 # Configure logging
 logger = logging.getLogger(__name__)
-logger.setLevel(logging.DEBUG)
 
 load_dotenv()
 
-client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
-
 llm = ChatMistralAI(model = MODEL, temperature=0.1)
-print("The tools are: " + str(tools))
 llm_with_tools = llm.bind_tools(tools)
 
 class MainAgent:
@@ -66,7 +60,6 @@ class MainAgent:
 
     def llm_call(self, state: ConversationState):
         """LLM decides whether to call a tool or not"""
-        print("Call LLM")
 
         user_uuid = state.get('uuid', 'unknown')
         if user_uuid == "unknown":

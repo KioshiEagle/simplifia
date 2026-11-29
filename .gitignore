@@ -221,3 +221,6 @@ __marimo__/
 .DS_Store
 # IDE
 .idea/
+
+# Index vectoriel ChromaDB (régénéré par python -m agent.index_data.indexing)
+agent/chroma_db/

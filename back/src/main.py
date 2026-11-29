@@ -37,7 +37,7 @@ DATA_PATHS = {
     "impots": os.path.join(BASE_DIR, "data", "impots", "impots_knowledge_base_rag.jsonl"),
     "service-public": os.path.join(BASE_DIR, "data", "service-public", "corpus_rag_mises_en_demeure.jsonl")
 }
-IMAGE_ANALYSIS_UPSTREAM_URL = os.environ.get("IMAGE_ANALYSIS_UPSTREAM_URL")
+IMAGE_ANALYSIS_UPSTREAM_URL = os.environ.get("IMAGE_ANALYSIS_UPSTREAM_URL") or "http://localhost:8001/image"
 
 # Global in-memory document store
 documents: List[Dict[str, Any]] = []

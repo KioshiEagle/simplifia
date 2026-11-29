@@ -1,3 +1,5 @@
+from pathlib import Path
+
 INITIAL_PROMPT= """Tu es un assistant visant à guider une personne visant à guider l'utilisateur concernant un document qu'il ne comprend pas.
 Pour répondre à cette requête, tu auras accès à des outils qui te permettront d'analyser le document et de faire davantage de recherches concernant ceux-ci.
 En premier, tu dois toujours appeler l'outil image_tool pour analyser l'image. Ensuite, appelle l'outil rag_tool pour extraire les informations pertinentes vis-à-vis du document.
@@ -32,8 +34,13 @@ MODEL = "mistral-small-latest"
 OCR_MODEL = "mistral-ocr-2512"
 OCR_IMAGE_TYPE = "image/png"
 
-DEFAULT_REALTIME_MODEL = "voxtral-mini-transcribe-realtime-2602"
-DEFAULT_BATCH_MODEL = "voxtral-mini-latest"
-DEFAULT_TTS_VOICE_ID = "JBFqnCBsd6RMkjVDRZzb"
-DEFAULT_TTS_MODEL_ID = "eleven_multilingual_v2"
-DEFAULT_TTS_OUTPUT_FORMAT = "pcm_24000"
+# Chemins (relatifs à la racine du dépôt)
+ROOT_DIR = Path(__file__).resolve().parents[2]
+CHROMA_DB_PATH = str(ROOT_DIR / "agent" / "chroma_db")
+COLLECTION_NAME = "rag_collection"
+EMBEDDING_MODEL = "text-embedding-3-large"
+CORPUS_FILES = [
+    ROOT_DIR / "data" / "antai" / "antai_rag_corpus.jsonl",
+    ROOT_DIR / "data" / "impots" / "impots_knowledge_base_rag.jsonl",
+    ROOT_DIR / "data" / "service-public" / "corpus_rag_mises_en_demeure.jsonl",
+]
